@@ -1,0 +1,72 @@
+.page-hero { position: relative; min-height: 430px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 66px max(34px, calc((100% - 1172px) / 2)); color: #fff; background-color: var(--ink); background-position: center; background-size: cover; }
+.page-hero::before { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.25)); }
+.page-hero > * { position: relative; z-index: 1; }
+.page-hero h1 { max-width: 760px; margin: 0; font-size: clamp(42px, 6vw, 68px); font-weight: 500; line-height: 1.12; letter-spacing: -.055em; }
+.page-hero-about { background-image: url("/images/hero_bg_3.jpg"); }
+.page-hero-services { background-image: url("/images/hero_bg_2.jpg"); }
+.page-hero-contact { background-image: url("/images/hero_bg_1.jpg"); }
+.content-intro { max-width: 1240px; display: grid; grid-template-columns: 1fr 1fr; gap: 12%; margin: 0 auto; padding: 100px 34px; }
+.content-intro h2, .content-heading h2, .contact-copy h2, .service-contact h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; line-height: 1.2; letter-spacing: -.045em; }
+.content-prose { max-width: 480px; color: var(--muted); font-size: 13px; }
+.content-prose p:last-child { margin-bottom: 0; }
+.commitments-section, .services-section { padding: 74px max(34px, calc((100% - 1172px) / 2)) 95px; background: var(--cream); }
+.commitments-section .section-heading { margin-bottom: 38px; }
+.commitment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.commitment-card { min-height: 245px; padding: 27px; border: 1px solid var(--line); background: #fff; }
+.commitment-card > span, .service-number { color: var(--gold); font-size: 11px; font-weight: 700; }
+.commitment-card h3 { margin: 39px 0 11px; font-size: 18px; font-weight: 600; }
+.commitment-card p { margin: 0; color: var(--muted); font-size: 12px; }
+.content-heading { margin-bottom: 39px; }
+.service-list { border-top: 1px solid var(--line); }
+.service-row { display: grid; grid-template-columns: 70px minmax(180px, .8fr) minmax(230px, 1fr) 40px; align-items: center; gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.service-row h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.service-row p { margin: 0; color: var(--muted); font-size: 12px; }
+.service-row > a { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); }
+.service-row > a:hover { background: var(--gold); color: var(--ink); }
+.service-contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 63px max(34px, calc((100% - 1172px) / 2)); background: var(--ink); color: #fff; }
+.service-contact h2 { max-width: 650px; margin-bottom: 0; font-size: clamp(27px, 4vw, 40px); }
+.service-contact .eyebrow { margin-bottom: 10px; }
+.contact-section { max-width: 1240px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 10%; margin: 0 auto; padding: 100px 34px; }
+.contact-copy > p:not(.eyebrow) { max-width: 500px; margin: 19px 0 26px; color: var(--muted); font-size: 13px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 29px 20px; align-content: center; padding: 33px; border: 1px solid var(--line); background: var(--cream); }
+.contact-details > div { display: flex; flex-direction: column; gap: 7px; }
+.contact-label { color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.contact-details p, .contact-details a { margin: 0; color: var(--ink); font-size: 11px; font-weight: 600; }
+.contact-details a:hover { color: var(--gold); }
+.submission-page { max-width: 1240px; display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 8%; margin: 0 auto; padding: 90px 34px 110px; }
+.submission-intro { position: sticky; top: 40px; }
+.submission-intro h1 { margin: 0; font-size: clamp(36px, 4vw, 52px); font-weight: 500; line-height: 1.15; letter-spacing: -.05em; }
+.submission-intro > p:not(.eyebrow) { max-width: 420px; margin: 22px 0; color: var(--muted); font-size: 13px; }
+.submission-intro > a { color: var(--ink); font-size: 11px; font-weight: 700; }
+.submission-card { padding: 35px; border: 1px solid var(--line); background: var(--cream); }
+.submission-form, .admin-form { display: flex; flex-direction: column; gap: 12px; }
+.submission-form label, .admin-form label { display: flex; flex-direction: column; gap: 6px; color: var(--ink); font-size: 10px; font-weight: 700; }
+.submission-form input, .submission-form textarea, .submission-form select, .admin-form input:not([type="checkbox"]), .admin-form textarea, .admin-form select { width: 100%; min-height: 44px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 2px; outline-color: var(--gold); background: #fff; color: var(--ink); font-size: 12px; }
+.submission-form textarea, .admin-form textarea { resize: vertical; }
+.form-two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.file-input { padding: 8px !important; }
+.form-hint, .admin-form small { margin-top: -6px; color: var(--muted); font-size: 10px; }
+.submission-form > .button { align-self: flex-start; margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .page-hero { min-height: 350px; padding: 49px 22px; }
+  .content-intro { grid-template-columns: 1fr; gap: 25px; padding: 68px 22px; }
+  .commitments-section, .services-section { padding: 60px 22px 70px; }
+  .commitment-grid { grid-template-columns: 1fr; gap: 14px; }
+  .commitment-card { min-height: 0; }
+  .commitment-card h3 { margin-top: 22px; }
+  .service-row { grid-template-columns: 38px 1fr 36px; gap: 12px; }
+  .service-row p { grid-column: 2; grid-row: 2; }
+  .service-row > a { grid-column: 3; grid-row: 1; }
+  .service-contact { align-items: flex-start; flex-direction: column; padding: 49px 22px; }
+  .contact-section { grid-template-columns: 1fr; gap: 38px; padding: 68px 22px; }
+  .contact-details { padding: 24px; }
+  .submission-page { grid-template-columns: 1fr; gap: 35px; padding: 68px 20px 80px; }
+  .submission-intro { position: static; }
+  .submission-card { padding: 22px; }
+}
+
+@media (max-width: 430px) {
+  .form-two-column, .contact-details { grid-template-columns: 1fr; }
+}
