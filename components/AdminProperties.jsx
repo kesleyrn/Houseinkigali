@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AdminShell from "./AdminShell";
+import { uploadPropertyImages } from "../lib/property-images.js";
 
 function messageFrom(response, fallback) {
   return response.json().then((result) => {
@@ -62,18 +63,19 @@ export default function AdminProperties() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const images = formData.getAll("images").filter((file) => file.size > 0);
-    if (images.length > 20) {
-      setError("Choose no more than 20 images.");
-      return;
-    }
-    formData.set("available", form.elements.namedItem("available").checked ? "1" : "0");
+    const values = Object.fromEntries([...formData.entries()].filter(([name]) => name !== "images"));
+    values.available = form.elements.namedItem("available").checked ? "1" : "0";
     const token = localStorage.getItem("admin_token");
     setBusy(true);
     try {
+      values.images = await uploadPropertyImages(images, { adminToken: token });
       const response = await fetch(editingId ? `/api/properties/${editingId}` : "/api/properties", {
         method: editingId ? "PUT" : "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
       });
       await messageFrom(response, "Unable to save property.");
       resetForm();

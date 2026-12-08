@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { uploadPropertyImages } from "../lib/property-images.js";
 
 export default function PropertySubmissionForm() {
   const [status, setStatus] = useState("");
@@ -13,14 +14,13 @@ export default function PropertySubmissionForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const images = formData.getAll("images").filter((file) => file.size > 0);
-    if (images.length > 20) {
-      setError("Choose no more than 20 images.");
-      return;
-    }
     try {
+      const values = Object.fromEntries([...formData.entries()].filter(([name]) => name !== "images"));
+      values.images = await uploadPropertyImages(images);
       const response = await fetch("/api/properties/public", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to submit your property.");

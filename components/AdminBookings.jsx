@@ -55,7 +55,7 @@ export default function AdminBookings() {
         {bookings.map((booking) => (
           <article className="admin-panel booking-card" key={booking.id}>
             <div className="booking-card-image">
-              <img src={booking.image_filename ? `/uploads/${encodeURIComponent(booking.image_filename)}` : "/images/img_1.jpg"} alt={booking.title || "Property"} />
+              <img src={booking.image_url || "/images/img_1.jpg"} alt={booking.title || "Property"} />
             </div>
             <div className="booking-card-body">
               <div className="booking-heading">
